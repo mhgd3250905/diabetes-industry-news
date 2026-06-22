@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海外糖尿病行业新闻日报 — 2026年6月</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --device: #0d7377;
+            --pharma: #8e24aa;
+            --ada: #e65100;
+            --glp1: #2e7d32;
+            --cgm: #1565c0;
+            --pump: #6a1b9a;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --border: #e0e0e0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header .subtitle { font-size: 16px; opacity: 0.9; }
+        .header .meta {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-top: 12px;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: -24px auto 24px;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+            flex: 1;
+            min-width: 100px;
+        }
+        .stat-card .num { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .stat-card .label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .section-header {
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-header .icon { font-size: 22px; }
+        .section-header .badge {
+            font-size: 12px;
+            background: var(--bg);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .section-body { padding: 8px 20px 20px; }
+
+        /* News items */
+        .news-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .news-item:last-child { border-bottom: none; }
+        .news-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .news-title:hover { text-decoration: underline; color: #0d47a1; }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text);
+            margin: 4px 0 6px;
+        }
+        .news-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .news-meta .source {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 1px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .news-meta .date { color: var(--text-secondary); }
+        .news-meta .tag {
+            background: var(--bg);
+            padding: 1px 8px;
+            border-radius: 4px;
+        }
+        .news-link {
+            font-size: 12px;
+            color: var(--text-secondary);
+            word-break: break-all;
+        }
+        .news-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .news-link a:hover { text-decoration: underline; }
+
+        /* Section color variants */
+        .section-ada .section-header { border-left: 4px solid var(--ada); }
+        .section-glp1 .section-header { border-left: 4px solid var(--glp1); }
+        .section-cgm .section-header { border-left: 4px solid var(--cgm); }
+        .section-pump .section-header { border-left: 4px solid var(--pump); }
+        .section-pharma .section-header { border-left: 4px solid var(--pharma); }
+        .section-medtrum .section-header { border-left: 4px solid #00897b; }
+        .section-theme .section-header { border-left: 4px solid #f57f17; }
+
+        /* Theme list */
+        .theme-list {
+            list-style: none;
+            padding: 0;
+        }
+        .theme-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .theme-list li:last-child { border-bottom: none; }
+        .theme-list li strong { color: var(--primary); }
+
+        /* Platform / Company section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+        }
+        .info-card h4 { font-size: 14px; margin-bottom: 4px; color: var(--primary); }
+        .info-card p { font-size: 13px; color: var(--text-secondary); }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 22px; }
+            .stats-bar { flex-direction: row; flex-wrap: wrap; }
+            .stat-card { min-width: 80px; padding: 10px 12px; }
+            .stat-card .num { font-size: 20px; }
+            .news-title { font-size: 15px; }
+        }
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📡 海外糖尿病行业新闻日报</h1>
+    <div class="subtitle">Diabetes Industry Daily — 全球视野 · 中文精编</div>
+    <div class="meta">📅 2026年6月22日更新 · 覆盖 15+ 平台 · 52 条精选新闻</div>
+</div>
+
+<div class="container">
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-card"><div class="num">52</div><div class="label">精选新闻</div></div>
+        <div class="stat-card"><div class="num">15+</div><div class="label">覆盖平台</div></div>
+        <div class="stat-card"><div class="num">20</div><div class="label">跟踪公司</div></div>
+        <div class="stat-card"><div class="num">7</div><div class="label">新闻类别</div></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--ada)"></span> ADA 2026</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--glp1)"></span> GLP-1/肥胖</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--cgm)"></span> CGM</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--pump)"></span> 胰岛素泵/闭环</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--pharma)"></span> 制药动态</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#00897b"></span> 中国出海</span>
+    </div>
+
+    <!-- ==================== SECTION 0: Background ==================== -->
+    <div class="section section-theme">
+        <div class="section-header">
+            <span class="icon">📖</span>
+            <span>调研背景：海外糖尿病新闻平台与知名公司</span>
+        </div>
+        <div class="section-body">
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>🏥 综合医疗新闻平台</h4>
+                    <p>Medscape Diabetes · MedPage Today · Healio Endocrine Today · Endocrinology Advisor</p>
+                </div>
+                <div class="info-card">
+                    <h4>🎯 专注糖尿病平台</h4>
+                    <p>diaTribe · Diabetes Daily · Diabetes UK · ADA DiabetesPro · Diabetes.co.uk · DTS</p>
+                </div>
+                <div class="info-card">
+                    <h4>💰 财经/行业分析</h4>
+                    <p>Fierce Pharma/Biotech · STAT News · Evaluate · BioSpace · Endpoints News · MedTech Dive · Reuters · CNBC</p>
+                </div>
+                <div class="info-card">
+                    <h4>🛠️ 器械公司 (11家)</h4>
+                    <p><strong>CGM:</strong> Dexcom · Abbott · Senseonics · Roche · Medtrum<br>
+                    <strong>泵/闭环:</strong> Medtronic · Insulet · Tandem · Ypsomed · Embecta · Ascensia</p>
+                </div>
+                <div class="info-card">
+                    <h4>💊 制药公司 (9家)</h4>
+                    <p><strong>GLP-1龙头:</strong> Novo Nordisk · Eli Lilly<br>
+                    <strong>SGLT2/DPP-4:</strong> AstraZeneca · BI · Merck<br>
+                    <strong>新兴/其他:</strong> Sanofi · Pfizer · Zealand Pharma · MannKind</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 1: ADA 2026 ==================== -->
+    <div class="section section-ada">
+        <div class="section-header">
+            <span class="icon">🏛️</span>
+            <span>ADA 2026 第86届科学年会</span>
+            <span class="badge">10条新闻</span>
+        </div>
+        <div class="section-body">
+            <!-- 1 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.hcplive.com" target="_blank">ADA 2026 预览：值得关注的6项关键试验</a>
+                <div class="news-summary">🔬 大会前瞻，聚焦 ADA 2026 上即将公布的6项重大临床试验结果，为本届会议的看点奠定基调。</div>
+                <div class="news-meta">
+                    <span class="source">HCPLive</span>
+                    <span class="date">📅 2026-06-02</span>
+                </div>
+            </div>
+            <!-- 2 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.breakthrought1d.org" target="_blank">ADA 2026 回顾：第1-2天亮点</a>
+                <div class="news-summary">📋 Breakthrough T1D（原JDRF）的 ADA 2026 首两日报道，涵盖 1 型糖尿病最新研究和技术进展。</div>
+                <div class="news-meta">
+                    <span class="source">Breakthrough T1D</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.drugdeliverybusiness.com" target="_blank">ADA 2026 最重要的糖尿病技术新闻</a>
+                <div class="news-summary">📟 汇总大会最重磅的糖尿病技术公告，涵盖 CGM、胰岛素泵和 AID 闭环系统的最新进展。</div>
+                <div class="news-meta">
+                    <span class="source">Drug Delivery Business</span>
+                    <span class="date">📅 2026-06-10</span>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medtechdive.com" target="_blank">ADA 科学年会顶级医疗科技故事</a>
+                <div class="news-summary">🏆 MedTech Dive 编辑部精选的 ADA 2026 最重磅医疗器械新闻汇总。</div>
+                <div class="news-meta">
+                    <span class="source">MedTech Dive</span>
+                    <span class="date">📅 2026-06-12</span>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div class="news-item">
+                <a class="news-title" href="https://makingsenseofdiabetes.org" target="_blank">ADA 2026 糖尿病技术亮点</a>
+                <div class="news-summary">📊 全面回顾 ADA 2026 的糖尿病技术报告，涵盖 Dexcom、Abbott、Medtronic、Insulet、Tandem 和 Senseonics 的最新数据。</div>
+                <div class="news-meta">
+                    <span class="source">Making Sense of Diabetes</span>
+                    <span class="date">📅 2026-06-09</span>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medtechdive.com" target="_blank">ADA 三大启示：完全闭环赛跑、CGM扩展、AI融合</a>
+                <div class="news-summary">💡 MedTech Dive 归纳本届大会三大主题：完全闭环 AID 系统竞赛白热化、CGM 超越胰岛素依赖患者、AI 融入糖尿病管理。</div>
+                <div class="news-meta">
+                    <span class="source">MedTech Dive</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 7 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.clinicaltrialsarena.com" target="_blank">ADA2026：肥胖领域关键数据解读</a>
+                <div class="news-summary">⚖️ 分析 ADA 2026 发布的肥胖相关数据，涵盖 retatrutide（礼来三靶点）、CagriSema（诺和诺德）、orforglipron（口服）等。</div>
+                <div class="news-meta">
+                    <span class="source">Clinical Trials Arena</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 8 -->
+            <div class="news-item">
+                <a class="news-title" href="https://citeline.com" target="_blank">ADA：植入式传感器、互操作性和 AI 信号标明 CGM 市场转型</a>
+                <div class="news-summary">🔄 CGM 市场进入新阶段：植入式传感器（Eversense 365）、设备互操作性改善、AI 辅助决策工具的整合引领转型。</div>
+                <div class="news-meta">
+                    <span class="source">Citeline</span>
+                    <span class="date">📅 2026-06-05</span>
+                </div>
+            </div>
+            <!-- 9 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.pharmacytimes.com" target="_blank">ADA 2026：1型和2型糖尿病关键药物治疗进展</a>
+                <div class="news-summary">💊 会后汇编最有影响力的药物数据，涵盖新 GLP-1 激动剂、联合疗法和口服药物。</div>
+                <div class="news-meta">
+                    <span class="source">Pharmacy Times</span>
+                    <span class="date">📅 2026-06-17</span>
+                </div>
+            </div>
+            <!-- 10 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.science.org" target="_blank">ADA 协会因驱逐抗议者而道歉</a>
+                <div class="news-summary">🚨 争议事件：ADA 2026 会议上，抗议 NIH 经费削减的研究人员被警方带离，ADA 随后正式道歉。</div>
+                <div class="news-meta">
+                    <span class="source">Science / STAT News</span>
+                    <span class="date">📅 2026-06-10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 2: GLP-1 ==================== -->
+    <div class="section section-glp1">
+        <div class="section-header">
+            <span class="icon">💊</span>
+            <span>GLP-1 / 肥胖药物竞赛</span>
+            <span class="badge">15条新闻</span>
+        </div>
+        <div class="section-body">
+            <!-- 11 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.biospace.com" target="_blank">ADA：礼来再度击败诺和诺德，口服 GLP-1 Foundayo 提交 FDA 申请糖尿病适应症</a>
+                <div class="news-summary">🏆 关键突破！礼来在 ADA 2026 宣布其口服 GLP-1 候选药 <strong>orforglipron (Foundayo)</strong> 在降 HbA1c 方面优于口服司美格鲁肽，已提交 FDA 审批。</div>
+                <div class="news-meta">
+                    <span class="source">BioSpace</span>
+                    <span class="date">📅 2026-06-09</span>
+                </div>
+            </div>
+            <!-- 12 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercepharma.com" target="_blank">ADA：Foundayo 头对头击败诺和诺德口服司美格鲁肽</a>
+                <div class="news-summary">📊 礼来 Foundayo 详细数据公布，在血糖控制和减重双重终点上均优于诺和诺德的 Rybelsus（口服司美格鲁肽）。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Pharma</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 13 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercebiotech.com" target="_blank">ADA：礼来公布三靶点 Retatrutide 惊艳数据</a>
+                <div class="news-summary">🌟 礼来三靶点激动剂 <strong>retatrutide</strong>（GIP/GLP-1/胰高血糖素）在肥胖和糖尿病人群中均显示出强劲疗效，巩固了下一代疗法的领先地位。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Biotech</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 14 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercepharma.com" target="_blank">ADA：诺和诺德口服 Wegovy 处方量达 300 万</a>
+                <div class="news-summary">📈 诺和诺德的口服司美格鲁肽（Wegovy 口服版）已达 300 万张处方的里程碑，大量新患者涌入 GLP-1 治疗。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Pharma</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 15 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.biospace.com" target="_blank">ADA：诺和诺德强调深厚管线，但分析师已把减肥金牌颁给礼来</a>
+                <div class="news-summary">🗣️ 诺和诺德在 ADA 上展示丰富的心代谢管线自证实力，但分析师们一致认为礼来在本届大会上"赢得了肥胖竞赛的桂冠"。</div>
+                <div class="news-meta">
+                    <span class="source">BioSpace</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 16 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercebiotech.com" target="_blank">ADA：诺和诺德称 CagriSema "尚无定论"，面对 retatrutide 艰难对比</a>
+                <div class="news-summary">🤔 诺和诺德研发负责人承认其 CagriSema（Amylin/GLP-1 复方）面对礼来的 retatrutide 面临挑战性对比，需要更多数据。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Biotech</span>
+                    <span class="date">📅 2026-06-10</span>
+                </div>
+            </div>
+            <!-- 17 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercepharma.com" target="_blank">ADA 之后，分析师称礼来正在"扩大领先优势"</a>
+                <div class="news-summary">📊 会后分析师评估：礼来凭借三靶点管线 + 口服 GLP-1 进展，在肥胖市场已确立并扩大了竞争领先地位。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Pharma</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 18 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.reuters.com" target="_blank">减肥药口服竞赛白热化：诺和诺德赢得英国批准</a>
+                <div class="news-summary">🇬🇧 英国 MHRA 批准诺和诺德口服减肥药，加剧了 Novo 与 Lilly 在全球口服减肥药市场的竞争局面。</div>
+                <div class="news-meta">
+                    <span class="source">Reuters</span>
+                    <span class="date">📅 2026-06-11</span>
+                </div>
+            </div>
+            <!-- 19 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.cnbc.com" target="_blank">诺和诺德 vs 礼来：争夺口服 GLP-1 市场，备战 Medicare 覆盖</a>
+                <div class="news-summary">🏛️ 两家巨头正在布局口服 GLP-1 产品，为即将到来的 Medicare 肥胖药物覆盖做准备。</div>
+                <div class="news-meta">
+                    <span class="source">CNBC</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 20 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.cnbc.com" target="_blank">制药公司争相布局下一代减肥药</a>
+                <div class="news-summary">🌊 除诺和诺德和礼来外，AstraZeneca、Pfizer、Roche/Zealand 以及韩国生物科技公司正在推进下一代减肥疗法。</div>
+                <div class="news-meta">
+                    <span class="source">CNBC</span>
+                    <span class="date">📅 2026-06-13</span>
+                </div>
+            </div>
+            <!-- 21 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercepharma.com" target="_blank">口服 GLP-1 追踪：Wegovy 品牌认知助力诺和诺德掌控口服减肥市场</a>
+                <div class="news-summary">📈 分析诺和诺德如何借助 Wegovy 已建立的品牌认知，在口服 GLP-1 减肥市场获得早期优势。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Pharma</span>
+                    <span class="date">📅 2026-06-12</span>
+                </div>
+            </div>
+            <!-- 22 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.reuters.com" target="_blank">FDA 向 25 家远程医疗公司发出警告函：涉及复合减肥药虚假宣传</a>
+                <div class="news-summary">⚠️ FDA 对远程医疗公司关于复合 GLP-1 药物的不当声明进行整顿，涉及安全隐患和持续短缺问题。</div>
+                <div class="news-meta">
+                    <span class="source">Reuters</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+            <!-- 23 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.reuters.com" target="_blank">GLP-1 药物或对多种癌症有预防效果</a>
+                <div class="news-summary">🔬 新研究提示 GLP-1 受体激动剂可能对多种癌症有保护作用，为这类药物增添了超越糖尿病和肥胖的潜在获益领域。</div>
+                <div class="news-meta">
+                    <span class="source">Reuters</span>
+                    <span class="date">📅 2026-06-03</span>
+                </div>
+            </div>
+            <!-- 24 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.reuters.com" target="_blank">Cigna 停止为内部员工覆盖 GLP-1 减肥药</a>
+                <div class="news-summary">💳 大型保险公司 Cigna 停止为其员工覆盖 GLP-1 减肥药物，凸显这些药物在可及性和成本方面的持续挑战。</div>
+                <div class="news-meta">
+                    <span class="source">Reuters</span>
+                    <span class="date">📅 2026-06-03</span>
+                </div>
+            </div>
+            <!-- 25 -->
+            <div class="news-item">
+                <a class="news-title" href="https://fortune.com" target="_blank">诺和诺德 CEO 展望超越减肥：进军长寿与医美</a>
+                <div class="news-summary">🔭 诺和诺德 CEO 阐述公司长期战略，扩展至代谢疾病之外的长寿科学和医美领域，释放多元化信号。</div>
+                <div class="news-meta">
+                    <span class="source">Fortune</span>
+                    <span class="date">📅 2026-06-07</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 3: CGM ==================== -->
+    <div class="section section-cgm">
+        <div class="section-header">
+            <span class="icon">📟</span>
+            <span>CGM 持续血糖监测</span>
+            <span class="badge">10条新闻</span>
+        </div>
+        <div class="section-body">
+            <!-- 26 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercebiotech.com" target="_blank">ADA：Dexcom CGM 对非胰岛素 2 型糖尿病患者有益（CONNECT 试验）</a>
+                <div class="news-summary">📊 CONNECT 试验证明：非胰岛素治疗的 2 型糖尿病患者使用 Dexcom G7 CGM 后 HbA1c 显著改善，支持 CGM 扩大覆盖范围。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Biotech</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 27 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.prnewswire.com" target="_blank">82% 非胰岛素 2 型糖尿病患者使用 CGM 后血糖改善</a>
+                <div class="news-summary">🌟 里程碑式数据：ADA 2026 上公布的 CONNECT 试验结果显示，82% 的非胰岛素 2 型患者通过 CGM 实现了有意义血糖改善。</div>
+                <div class="news-meta">
+                    <span class="source">PR Newswire</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 28 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medscape.com" target="_blank">Medscape：CGM 监测对非胰岛素 2 型患者同样有益</a>
+                <div class="news-summary">📰 Medscape 报道 CONNECT 试验结果，强调扩大 CGM 医保报销范围（超越胰岛素依赖患者）的临床依据正在成熟。</div>
+                <div class="news-meta">
+                    <span class="source">Medscape</span>
+                    <span class="date">📅 2026-06-07</span>
+                </div>
+            </div>
+            <!-- 29 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.tradingview.com" target="_blank">雅培正以技术创新解决糖尿病护理重大缺口</a>
+                <div class="news-summary">🔧 雅培 FreeStyle Libre 平台正在通过数字健康工具和向非胰岛素 2 型人群扩展，解决糖尿病护理中的关键缺口。</div>
+                <div class="news-meta">
+                    <span class="source">TradingView</span>
+                    <span class="date">📅 2026-06-04</span>
+                </div>
+            </div>
+            <!-- 30 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.tradingview.com" target="_blank">雅培 CGM 增长故事持续，尽管 Q1 略有放缓</a>
+                <div class="news-summary">📉 分析师维持对雅培糖尿病业务增长轨迹的信心，尽管 Q1 CGM 传感器销售出现季度性放缓。</div>
+                <div class="news-meta">
+                    <span class="source">TradingView</span>
+                    <span class="date">📅 2026-06-16</span>
+                </div>
+            </div>
+            <!-- 31 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.biospace.com" target="_blank">FiberSense CGM 系统获 CE 认证，准备欧洲商业上市</a>
+                <div class="news-summary">🆕 CGM 市场新入者 FiberSense 获得 CE 标志认证，其持续血糖监测系统即将在欧洲商业化推出。</div>
+                <div class="news-meta">
+                    <span class="source">BioSpace</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+            <!-- 32 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.tradingview.com" target="_blank">Senseonics 与 Welldoc 合作扩展 Eversense 365 生态系统</a>
+                <div class="news-summary">🤝 Senseonics 与 Welldoc 达成合作，将 365 天植入式 Eversense CGM 与数字健康教练整合，扩展长期传感器的生态圈。</div>
+                <div class="news-meta">
+                    <span class="source">TradingView</span>
+                    <span class="date">📅 2026-06-11</span>
+                </div>
+            </div>
+            <!-- 33 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.massdevice.com" target="_blank">Senseonics 研究支持 Eversense 365 与自动胰岛素输送系统结合</a>
+                <div class="news-summary">📊 ADA 2026 真实世界证据：一年植入式 Eversense 365 CGM 可与 AID 闭环系统有效配合使用。</div>
+                <div class="news-meta">
+                    <span class="source">MassDevice</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 34 -->
+            <div class="news-item">
+                <a class="news-title" href="https://abbott.mediaroom.com" target="_blank">雅培数据：许多糖尿病患者无法识别 DKA 症状</a>
+                <div class="news-summary">⚠️ 雅培在 ADA 上公布调查数据：大量糖尿病患者无法识别糖尿病酮症酸中毒（DKA）症状，凸显加强教育和 CGM 警报的必要性。</div>
+                <div class="news-meta">
+                    <span class="source">Abbott MediaRoom</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 35 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.aboutlawsuits.com" target="_blank">FreeStyle Libre 3 诉讼 — 血糖仪召回诉讼进展</a>
+                <div class="news-summary">⚖️ 2026年6月 FreeStyle Libre 3 召回相关的法律诉讼最新进展。</div>
+                <div class="news-meta">
+                    <span class="source">AboutLawsuits.com</span>
+                    <span class="date">📅 2026-06-05</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 4: Insulin Pump ==================== -->
+    <div class="section section-pump">
+        <div class="section-header">
+            <span class="icon">🔧</span>
+            <span>胰岛素泵与闭环系统</span>
+            <span class="badge">7条新闻</span>
+        </div>
+        <div class="section-body">
+            <!-- 36 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medtechdive.com" target="_blank">糖尿病技术公司竞相冲向"完全闭环"——但自动化带来取舍</a>
+                <div class="news-summary">🏎️ 深入分析行业冲向全自动胰岛素输送的竞赛，探讨自动化与用户控制权之间的权衡。</div>
+                <div class="news-meta">
+                    <span class="source">MedTech Dive</span>
+                    <span class="date">📅 2026-06-04</span>
+                </div>
+            </div>
+            <!-- 37 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medtechdive.com" target="_blank">Insulet 认为其完全闭环系统将脱颖而出</a>
+                <div class="news-summary">🔍 Insulet 的 Omnipod 5 平台通过无管路设计和算法升级，意图在闭环市场上与竞品差异化竞争。</div>
+                <div class="news-meta">
+                    <span class="source">MedTech Dive</span>
+                    <span class="date">📅 2026-06-11</span>
+                </div>
+            </div>
+            <!-- 38 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.medtechdive.com" target="_blank">Dexcom 收购 Nutrisense；Insulet 推出贴片泵更新</a>
+                <div class="news-summary">🤝 重磅并购：Dexcom 收购健康分析平台 Nutrisense；同时 Insulet 推出 Omnipod 5 算法升级。</div>
+                <div class="news-meta">
+                    <span class="source">MedTech Dive</span>
+                    <span class="date">📅 2026-06-05</span>
+                </div>
+            </div>
+            <!-- 39 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.kavout.com" target="_blank">美敦力 MiniMed 分拆上市，对投资者是否明智？</a>
+                <div class="news-summary">🏢 投资者分析：美敦力决定将 MiniMed 糖尿病业务独立分拆上市，这一结构变化的利弊评估。</div>
+                <div class="news-meta">
+                    <span class="source">Kavout</span>
+                    <span class="date">📅 2026-06-21</span>
+                </div>
+            </div>
+            <!-- 40 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.stocktitan.net" target="_blank">糖尿病分拆、AI 和监管重塑美敦力医疗器械战略</a>
+                <div class="news-summary">🔄 美敦力的糖尿病业务分拆、AI 整合和监管变化正如何重塑这家巨头整体的医疗器械产品组合。</div>
+                <div class="news-meta">
+                    <span class="source">Stock Titan</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+            <!-- 41 -->
+            <div class="news-item">
+                <a class="news-title" href="https://seekingalpha.com" target="_blank">Tandem Diabetes：上调至持有评级，高风险的转型故事</a>
+                <div class="news-summary">📈 分析师对 Tandem Diabetes Care 上调评级，关注其战略转型和新产品管线（Mobi、Sigi 贴片泵）的增长潜力。</div>
+                <div class="news-meta">
+                    <span class="source">Seeking Alpha</span>
+                    <span class="date">📅 2026-06-04</span>
+                </div>
+            </div>
+            <!-- 42 -->
+            <div class="news-item">
+                <a class="news-title" href="https://newsline.com" target="_blank">TNDM Q1 2026 财报：调整后亏损收窄，超分析师预期</a>
+                <div class="news-summary">💰 Tandem 公布 2026 年 Q1 财报，亏损幅度小于预期，超出分析师共识，显示运营效率改善。</div>
+                <div class="news-meta">
+                    <span class="source">newsline.com</span>
+                    <span class="date">📅 2026-06-13</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 5: Pharma ==================== -->
+    <div class="section section-pharma">
+        <div class="section-header">
+            <span class="icon">💉</span>
+            <span>制药公司动态</span>
+            <span class="badge">9条新闻</span>
+        </div>
+        <div class="section-body">
+            <!-- 43 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.reuters.com" target="_blank">赛诺菲：FDA 批准 Tzield 扩大用于 1 型糖尿病儿童</a>
+                <div class="news-summary">✅ FDA 批准赛诺菲的 teplizumab（Tzield）扩大适用范围至 3 期 1 型糖尿病儿童，从原来的 2 期前驱期大幅扩展。</div>
+                <div class="news-meta">
+                    <span class="source">Reuters / STAT News</span>
+                    <span class="date">📅 2026-06-12</span>
+                </div>
+            </div>
+            <!-- 44 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercepharma.com" target="_blank">赛诺菲获 Tzield 晚期适应症扩展</a>
+                <div class="news-summary">📋 Fierce Pharma 详细报道赛诺菲 Tzield 标签扩展获批——这是首个用于 1 型糖尿病的疾病修饰疗法。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Pharma</span>
+                    <span class="date">📅 2026-06-15</span>
+                </div>
+            </div>
+            <!-- 45 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.statnews.com" target="_blank">阿斯利康口服 GLP-1 (elecoglipron) 在肥胖和糖尿病试验中显示前景</a>
+                <div class="news-summary">🔬 阿斯利康口服小分子 GLP-1 激动剂 elecoglipron 在肥胖试验中实现 10.5% 体重减轻，即将进入 III 期临床。</div>
+                <div class="news-meta">
+                    <span class="source">STAT News</span>
+                    <span class="date">📅 2026-06-08</span>
+                </div>
+            </div>
+            <!-- 46 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercebiotech.com" target="_blank">辉瑞 berobenatide 肥胖数据证实价值，验证 Metsera 收购</a>
+                <div class="news-summary">📊 辉瑞在 ADA 2026 上公布 berobenatide 新临床数据，支撑其收购 Metsera 的战略布局及进军 GLP-1 肥胖市场的计划。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Biotech</span>
+                    <span class="date">📅 2026-06-06</span>
+                </div>
+            </div>
+            <!-- 47 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.fiercebiotech.com" target="_blank">ADA：Roche 和 Zealand 的 Amylin 肥胖药物耐受性"不容小觑"</a>
+                <div class="news-summary">⭐ Roche 和 Zealand Pharma 的 Amylin 类似物在肥胖治疗中展现良好的减重效果和耐受性，有望成为差异化选项。</div>
+                <div class="news-meta">
+                    <span class="source">Fierce Biotech</span>
+                    <span class="date">📅 2026-06-07</span>
+                </div>
+            </div>
+            <!-- 48 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.koreabiomed.com" target="_blank">韩国生物科技公司避开 Lilly-Novo 正面交锋，推出按月 GLP-1 等新技术</a>
+                <div class="news-summary">🇰🇷 韩国生物科技公司在 ADA 2026 上展示差异化路径，包括每月一次的 GLP-1 激动剂和下一代肥胖技术。</div>
+                <div class="news-meta">
+                    <span class="source">koreabiomed.com</span>
+                    <span class="date">📅 2026-06-09</span>
+                </div>
+            </div>
+            <!-- 49 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.businesswire.com" target="_blank">Cambrian Bio 在 ADA 发布 ATX-304 首次人体转化数据</a>
+                <div class="news-summary">🔬 Cambrian Bio 公布 ATX-304 阳性人体数据——这是首个 AMPK 网络激活剂，模拟运动效果，针对代谢疾病。</div>
+                <div class="news-meta">
+                    <span class="source">Business Wire</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+            <!-- 50 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.tradingview.com" target="_blank">礼来 2026 年收购热潮能否实现 GLP-1 以外多元化？</a>
+                <div class="news-summary">🛒 分析师评估礼来 2026 年激进的并购策略——通过收购在 GLP-1 之外寻求多元化增长。</div>
+                <div class="news-meta">
+                    <span class="source">TradingView</span>
+                    <span class="date">📅 2026-06-05</span>
+                </div>
+            </div>
+            <!-- 51 -->
+            <div class="news-item">
+                <a class="news-title" href="https://www.statnews.com/pharmalot/2026/06/18/eli-lilly-340b-hospitals-drug-discount-price-breaks-eliminated/" target="_blank">礼来终止向未提供索赔数据的医院提供 340B 药品折扣</a>
+                <div class="news-summary">⚖️ STAT+ 独家：礼来开始取消未按要求提供索赔数据的医院的 340B 药品折扣计划，医-药紧张关系升级。</div>
+                <div class="news-meta">
+                    <span class="source">STAT News (STAT+)</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 6: Medtrum ==================== -->
+    <div class="section section-medtrum">
+        <div class="section-header">
+            <span class="icon">🇨🇳</span>
+            <span>中国出海：Medtrum（微泰医疗）</span>
+            <span class="badge">1条新闻</span>
+        </div>
+        <div class="section-body">
+            <div class="news-item">
+                <a class="news-title" href="https://www.einnews.com" target="_blank">Medtrum 突出 Nano CGM 可重复使用发射器设计，糖尿病设备废弃物问题引关注</a>
+                <div class="news-summary">♻️ Medtrum 强调其 Nano CGM 系统可重复使用的发射器设计，在行业日益关注一次性医疗器械废弃物问题的大环境下，实现差异化。作为中国唯一同时拥有 CGM + 胰岛素泵全栈闭环产品线的公司，Medtrum 的可持续性设计理念有望在国际市场获得关注。</div>
+                <div class="news-meta">
+                    <span class="source">EIN News</span>
+                    <span class="date">📅 2026-06-18</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 7: Key Themes ==================== -->
+    <div class="section section-theme">
+        <div class="section-header">
+            <span class="icon">🔑</span>
+            <span>关键主题总结</span>
+        </div>
+        <div class="section-body">
+            <ul class="theme-list">
+                <li><strong>1️⃣ ADA 2026 成为关键战场：</strong> 今年 ADA 科学年会上糖尿病/肥胖领域竞争白热化。礼来凭借 retatrutide（三靶点）和 Foundayo（口服 GLP-1）被普遍认为"扩大了领先优势"。</li>
+                <li><strong>2️⃣ CGM 扩展至非胰岛素患者：</strong> CONNECT 试验（Dexcom G7）证明 CGM 对非胰岛素 2 型糖尿病患者有显著益处，82% 患者血糖改善，可能推动医保覆盖扩展。</li>
+                <li><strong>3️⃣ 口服 GLP-1 竞赛：</strong> Novo（口服 Wegovy，300万处方里程碑）和 Lilly（Foundayo/orforglipron，头对头击败 Rybelsus）正在激烈争夺口服减肥药市场。AZ (elecoglipron) 和 Pfizer 也在加紧布局。</li>
+                <li><strong>4️⃣ 闭环系统白热化：</strong> Insulet、Tandem、Medtronic 各自策略向"完全闭环"冲刺。自动化带来的"用户体验 vs. 控制权"取舍成为讨论焦点。Dexcom 收购 Nutrisense 加速布局。</li>
+                <li><strong>5️⃣ 植入式传感器崛起：</strong> Senseonics Eversense 365（全年植入一次）和 FiberSense（新获 CE 认证）标志着 CGM 市场正走向长期植入式方向。</li>
+                <li><strong>6️⃣ Medtronic MiniMed 分拆：</strong> 美敦力将糖尿病业务 MiniMed 独立上市是 2026 年行业重要结构性变化。</li>
+                <li><strong>7️⃣ Sanofi Tzield 扩展：</strong> FDA 批准 Tzield 用于 3 期 1 型糖尿病儿童，扩大了这一疾病修饰疗法的适用范围。</li>
+                <li><strong>8️⃣ 可持续性受关注：</strong> Medtrum 的可重复使用 CGM 发射器设计和行业对一次性器械废弃物的关注，预示着可持续性有望成为新竞争维度。</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>📡 数据来源：Medscape · MedPage Today · Healio · diaTribe · Fierce Pharma/Biotech · STAT News · BioSpace · Reuters · CNBC · MedTech Dive · 等</p>
+    <p>🕐 报告生成：2026-06-22 · 覆盖 2026年6月1日~22日 · 52 条精选新闻</p>
+    <p>🤖 由 AI 自动检索、整理、编译为中文 · 仅供行业参考</p>
+</div>
+
+</body>
+</html>
